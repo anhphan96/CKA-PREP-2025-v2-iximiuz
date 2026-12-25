@@ -1,0 +1,2 @@
+nginx.conf is mounted with subPath, so after changing the ConfigMap restart the Deployment:
+  kubectl -n nginx-static rollout restart deploy nginx-static

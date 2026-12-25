@@ -1,0 +1,3 @@
+Size the requests from the allocatable resources of a worker node (kubectl describe node <worker>),
+minus what is already requested there, divided by 3. Requests must stay at or below the existing
+limits (300m CPU, 500Mi memory), and all 3 Pods must be scheduled.

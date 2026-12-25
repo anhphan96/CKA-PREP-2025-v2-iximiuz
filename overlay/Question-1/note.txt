@@ -1,0 +1,3 @@
+The PV uses the default StorageClass name of the cluster (local-path on Killercoda), or "standard"
+when there is no default StorageClass (iximiuz). Check it with: kubectl get pv mariadb-pv -o yaml
+Give the PVC the same storageClassName (or set volumeName: mariadb-pv) so that it binds to this PV.

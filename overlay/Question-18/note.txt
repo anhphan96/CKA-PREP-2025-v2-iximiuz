@@ -1,0 +1,2 @@
+The checker reads metadata.managedFields: kubectl patch records the manager "kubectl-patch",
+kubectl edit records "kubectl-edit". You do not need to source /tmp/cka-q18-hook.bash.
