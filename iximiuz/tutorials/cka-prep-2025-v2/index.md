@@ -895,7 +895,6 @@ cka goto 5      # dọn câu hiện tại, dựng câu 5
 kind: warning
 ---
 - Khi chuyển câu, mọi thứ bạn tạo cho câu cũ đều bị xóa. Hãy chấm trước khi chuyển.
-- **Question 8** gỡ CNI của cluster; trong lúc làm câu này Pod mới không có mạng.
 - **Question 15** làm hỏng kube-apiserver; `kubectl` không dùng được cho tới khi bạn sửa xong.
 ::
 
@@ -1281,7 +1280,7 @@ The CNI you choose must
 ---
 kind: info
 ---
-Trên playground này cluster dùng flannel; lab sẽ gỡ flannel trước khi dựng câu. Khi chuyển câu, flannel được cài lại.
+Cluster vẫn giữ CNI hiện có (flannel) để các câu khác không bị ảnh hưởng. Bộ chấm kiểm tra bạn đã chọn Calico và cài `tigera-operator` từ manifest; không cần tạo `Installation`.
 ::
 
 Video: [https://youtu.be/Uc04Ui4x3EM](https://youtu.be/Uc04Ui4x3EM)
