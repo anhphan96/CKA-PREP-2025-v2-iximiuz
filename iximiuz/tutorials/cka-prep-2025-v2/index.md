@@ -1590,10 +1590,10 @@ Video: [https://youtu.be/G9zispvOCHE](https://youtu.be/G9zispvOCHE)
 Trong phòng thi không có `cka check`: tự xác nhận bằng các lệnh này trước khi chuyển câu.
 
 ```bash
-kubectl -n web-app get gateway,httproute
-kubectl -n web-app get gateway web-gateway -o yaml | grep -A12 'listeners:'   # HTTPS 443, hostname, certificateRefs web-tls
-kubectl -n web-app get httproute web-route -o yaml | grep -A12 'spec:'       # parentRefs web-gateway, hostname, backendRefs web-service:80
-kubectl -n web-app get ingress web -o yaml | grep -A10 'rules:'              # compare: same host, path and backend
+kubectl get gateway,httproute
+kubectl get gateway web-gateway -o yaml | grep -A12 'listeners:'   # HTTPS 443, hostname, certificateRefs web-tls
+kubectl get httproute web-route -o yaml | grep -A12 'spec:'       # parentRefs web-gateway, hostname, backendRefs web-service:80
+kubectl get ingress web -o yaml | grep -A10 'rules:'              # compare: same host, path and backend
 ```
 ::
 
