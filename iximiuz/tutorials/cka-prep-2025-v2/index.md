@@ -15,8 +15,8 @@ tagz:
   - kubeadm
   - certification
 
-createdAt: 2026-12-26
-updatedAt: 2026-12-26
+createdAt: 2026-12-27
+updatedAt: 2026-12-27
 
 playground:
   name: k8s-omni
@@ -139,6 +139,12 @@ tasks:
       /root/CKA-PREP-2025-v2-iximiuz/scripts/cka question 1 >/dev/null   # clones the upstream labs
       ln -sf /root/CKA-PREP-2025-v2-iximiuz/scripts/cka /usr/local/bin/cka
       cka help >/dev/null
+      # prompt: show the question that is set up, and warn while a question is still being prepared
+      grep -q __cka_prompt /root/.bashrc 2>/dev/null || cat >> /root/.bashrc <<'EOS'
+      __cka_prompt() { local b; b=$(cat /root/.cka-v2/busy 2>/dev/null) && kill -0 "${b%% *}" 2>/dev/null && printf '\033[33m[cka] Question %s is still being set up - wait before you start (cka status)\033[0m\n' "${b##* }"; }
+      PROMPT_COMMAND="__cka_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+      PS1='[Q$(cat /root/.cka-v2/current 2>/dev/null || echo -)] '"$PS1"
+      EOS
 
   init_helm:
     init: true
